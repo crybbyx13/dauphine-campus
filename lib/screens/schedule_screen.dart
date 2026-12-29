@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../models.dart';
 
+enum _MenuAction { clear, reset }
+
 class ScheduleScreen extends StatelessWidget {
   const ScheduleScreen({super.key, required this.state});
   final AppState state;
@@ -17,11 +19,15 @@ class ScheduleScreen extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Emploi du temps'),
           actions: [
-            PopupMenuButton<String>(
-              onSelected: (_) => state.resetDemo(),
+            PopupMenuButton<_MenuAction>(
+              onSelected: (action) => _onMenu(context, action),
               itemBuilder: (_) => const [
                 PopupMenuItem(
-                  value: 'reset',
+                  value: _MenuAction.clear,
+                  child: Text('Tout effacer'),
+                ),
+                PopupMenuItem(
+                  value: _MenuAction.reset,
                   child: Text("Recharger les données d'exemple"),
                 ),
               ],
@@ -51,6 +57,44 @@ class ScheduleScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Les deux actions remplacent toutes les données : on demande d'abord.
+  Future<void> _onMenu(BuildContext context, _MenuAction action) async {
+    final clear = action == _MenuAction.clear;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(clear ? 'Tout effacer ?' : 'Recharger les exemples ?'),
+        content: Text(clear
+            ? 'Tous les cours et toutes les nuits seront supprimés de cet '
+                'appareil. Tu ne pourras pas revenir en arrière.'
+            : 'Tes cours et tes nuits seront remplacés par les données '
+                "d'exemple. Tu ne pourras pas revenir en arrière."),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(clear ? 'Effacer' : 'Recharger'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    clear ? state.clearAll() : state.resetDemo();
+    if (!context.mounted) return;
+    // Retire un éventuel « Annuler » qui ferait revenir un cours supprimé.
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        // Bref : le message recouvre le bouton « + Cours ».
+        duration: const Duration(seconds: 2),
+        content: Text(
+            clear ? 'Tout est effacé.' : "Données d'exemple rechargées."),
+      ));
   }
 
   Future<void> _addCourse(BuildContext context) async {

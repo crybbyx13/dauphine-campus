@@ -91,6 +91,14 @@ class AppState extends ChangeNotifier {
     _changed();
   }
 
+  /// Supprime tous les cours et toutes les nuits. La liste vide est
+  /// sauvegardée : les exemples ne reviennent pas au prochain lancement.
+  void clearAll() {
+    _courses = [];
+    _sleep = [];
+    _changed();
+  }
+
   void _sortSleep() => _sleep.sort((a, b) => b.date.compareTo(a.date));
 
   void _changed() {

@@ -6,7 +6,7 @@ Appli Flutter pour les étudiants de Dauphine :
 - **Sport** : un créneau suggéré par jour, calculé à partir des trous dans ton emploi du temps (20 min de marge autour des cours, priorité à 18 h). Si ta dernière nuit fait moins de 6 h 30, la séance du jour passe en version douce.
 - **Sommeil** : heure de coucher conseillée selon ton premier cours du lendemain (8 h de sommeil, réveil 1 h 30 avant le cours), moyenne, dette de sommeil, graphique des 7 dernières nuits, ajout d'une nuit avec ressenti.
 
-Les données restent sur le téléphone (shared_preferences). Au premier lancement, un emploi du temps et des nuits **d'exemple** sont chargés ; menu ⋮ → « Recharger les données d'exemple » pour revenir à l'état de départ.
+Les données restent sur le téléphone (shared_preferences). Au premier lancement, un emploi du temps et des nuits **d'exemple** sont chargés ; menu ⋮ de l'onglet Cours → « Tout effacer » pour partir de zéro, ou « Recharger les données d'exemple » pour revenir à l'état de départ.
 
 ## Lancer l'appli
 
